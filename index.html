@@ -1,0 +1,1261 @@
+<html lang='zh-CN'>
+        <head >
+        <meta charset='UTF-8'/>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'/>
+<title >近岸海洋牧场数字孪生监控大屏</title>
+<script src='https://res.gemcoder.com/js/reload.js'></script>
+<script src='https://cdn.tailwindcss.com'></script>
+<link href='https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css' rel='stylesheet'/>
+<script src='https://cdn.bootcdn.net/ajax/libs/echarts/5.4.3/echarts.min.js'></script>
+<script src='https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js'></script>
+<script src='https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/controls/OrbitControls.js'></script>
+<script src='https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/loaders/GLTFLoader.js'></script>
+<script src='https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/loaders/OBJLoader.js'></script>
+<script src='https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/particles/ParticleSystem.js'></script>
+    </head>
+<body class='bg-gray-900 text-white overflow-hidden h-screen'>
+        <!-- 顶部导航栏 -->
+<header class='bg-gray-800/80 backdrop-blur-md border-b border-blue-900/30 py-3 px-6 flex items-center justify-between z-50'>
+        <div class='flex items-center space-x-4'>
+        <div class='text-[#1677ff] text-2xl font-bold flex items-center'>
+        <i class='fas fa-water mr-2'>
+        </i>
+<span >
+        近岸海洋牧场数字孪生监控大屏
+    </span>
+    </div>
+    </div>
+<div class='flex items-center space-x-6'>
+        <div class='flex items-center space-x-2 text-sm'>
+        <i class='fas fa-clock text-blue-400'>
+        </i>
+<span id='current-time'>
+        2023-11-15 14:30:00
+    </span>
+    </div>
+<div class='flex items-center space-x-2 text-sm'>
+        <i class='fas fa-server text-green-400'>
+        </i>
+<span >
+        系统状态:
+<span class='text-green-400'>
+        正常
+    </span>
+    </span>
+    </div>
+<button class='bg-[#1677ff] hover:bg-[#1677ff]/90 text-white px-4 py-2 rounded-lg transition-all duration-300 flex items-center'>
+        <i class='fas fa-user-circle mr-2'>
+        </i>
+<span >
+        管理员
+    </span>
+    </button>
+    </div>
+    </header>
+<!-- 主内容区 -->
+<main class='flex h-[calc(100vh-64px)]'>
+        <!-- 左侧控制面板 -->
+<aside class='w-64 bg-gray-800/70 backdrop-blur-md border-r border-blue-900/30 p-4 flex flex-col'>
+        <!-- 模块导航 -->
+<nav class='mb-6'>
+        <h3 class='text-sm uppercase tracking-wider text-gray-400 mb-3 font-semibold'>
+        主要模块
+    </h3>
+<ul class='space-y-1'>
+        <li >
+        <button class='w-full text-left px-3 py-2 rounded-lg bg-blue-900/50 text-[#1677ff] flex items-center justify-between'>
+        <span class='flex items-center'>
+        <i class='fas fa-compass mr-3 w-5 text-center'>
+        </i>
+综合态势感知
+    </span>
+<i class='fas fa-chevron-right text-xs'>
+        </i>
+    </button>
+    </li>
+<li >
+        <button class='w-full text-left px-3 py-2 rounded-lg hover:bg-gray-700/50 transition-colors flex items-center justify-between'>
+        <span class='flex items-center'>
+        <i class='fas fa-cube mr-3 w-5 text-center'>
+        </i>
+数字孪生
+    </span>
+<i class='fas fa-chevron-right text-xs'>
+        </i>
+    </button>
+    </li>
+<li >
+        <button class='w-full text-left px-3 py-2 rounded-lg hover:bg-gray-700/50 transition-colors flex items-center justify-between'>
+        <span class='flex items-center'>
+        <i class='fas fa-satellite mr-3 w-5 text-center'>
+        </i>
+卫星遥感监测
+    </span>
+<i class='fas fa-chevron-right text-xs'>
+        </i>
+    </button>
+    </li>
+<li >
+        <button class='w-full text-left px-3 py-2 rounded-lg hover:bg-gray-700/50 transition-colors flex items-center justify-between'>
+        <span class='flex items-center'>
+        <i class='fas fa-microchip mr-3 w-5 text-center'>
+        </i>
+物联网设备监控
+    </span>
+<i class='fas fa-chevron-right text-xs'>
+        </i>
+    </button>
+    </li>
+<li >
+        <button class='w-full text-left px-3 py-2 rounded-lg hover:bg-gray-700/50 transition-colors flex items-center justify-between'>
+        <span class='flex items-center'>
+        <i class='fas fa-database mr-3 w-5 text-center'>
+        </i>
+基础信息管理
+    </span>
+<i class='fas fa-chevron-right text-xs'>
+        </i>
+    </button>
+    </li>
+    </ul>
+    </nav>
+<!-- 图层控制 -->
+<div class='mb-6'>
+        <h3 class='text-sm uppercase tracking-wider text-gray-400 mb-3 font-semibold'>
+        图层控制
+    </h3>
+<div class='space-y-2'>
+        <label class='flex items-center space-x-2 px-2 py-1 rounded hover:bg-gray-700/50 cursor-pointer'>
+        <input type='checkbox' checked class='rounded text-[#1677ff] focus:ring-[#1677ff]'/>
+<span >
+        基础地理信息
+    </span>
+    </label>
+<label class='flex items-center space-x-2 px-2 py-1 rounded hover:bg-gray-700/50 cursor-pointer'>
+        <input type='checkbox' checked class='rounded text-[#1677ff] focus:ring-[#1677ff]'/>
+<span >
+        养殖设施
+    </span>
+    </label>
+<label class='flex items-center space-x-2 px-2 py-1 rounded hover:bg-gray-700/50 cursor-pointer'>
+        <input type='checkbox' checked class='rounded text-[#1677ff] focus:ring-[#1677ff]'/>
+<span >
+        传感器点位
+    </span>
+    </label>
+<label class='flex items-center space-x-2 px-2 py-1 rounded hover:bg-gray-700/50 cursor-pointer'>
+        <input type='checkbox' checked class='rounded text-[#1677ff] focus:ring-[#1677ff]'/>
+<span >
+        温度场分布
+    </span>
+    </label>
+<label class='flex items-center space-x-2 px-2 py-1 rounded hover:bg-gray-700/50 cursor-pointer'>
+        <input type='checkbox' checked class='rounded text-[#1677ff] focus:ring-[#1677ff]'/>
+<span >
+        海流方向
+    </span>
+    </label>
+<label class='flex items-center space-x-2 px-2 py-1 rounded hover:bg-gray-700/50 cursor-pointer'>
+        <input type='checkbox' class='rounded text-[#1677ff] focus:ring-[#1677ff]'/>
+<span >
+        卫星遥感图层
+    </span>
+    </label>
+<label class='flex items-center space-x-2 px-2 py-1 rounded hover:bg-gray-700/50 cursor-pointer'>
+        <input type='checkbox' class='rounded text-[#1677ff] focus:ring-[#1677ff]'/>
+<span >
+        视频监控范围
+    </span>
+    </label>
+    </div>
+    </div>
+<!-- 场景控制 -->
+<div class='mb-6'>
+        <h3 class='text-sm uppercase tracking-wider text-gray-400 mb-3 font-semibold'>
+        场景控制
+    </h3>
+<div class='space-y-3'>
+        <div class='flex space-x-2'>
+        <button class='flex-1 bg-gray-700/50 hover:bg-gray-700 px-3 py-2 rounded-lg transition-colors flex items-center justify-center'>
+        <i class='fas fa-search-plus mr-1'>
+        </i>
+放大
+    </button>
+<button class='flex-1 bg-gray-700/50 hover:bg-gray-700 px-3 py-2 rounded-lg transition-colors flex items-center justify-center'>
+        <i class='fas fa-search-minus mr-1'>
+        </i>
+缩小
+    </button>
+    </div>
+<div class='flex space-x-2'>
+        <button class='flex-1 bg-gray-700/50 hover:bg-gray-700 px-3 py-2 rounded-lg transition-colors flex items-center justify-center'>
+        <i class='fas fa-compress-arrows-alt mr-1'>
+        </i>
+重置
+    </button>
+<button class='flex-1 bg-gray-700/50 hover:bg-gray-700 px-3 py-2 rounded-lg transition-colors flex items-center justify-center'>
+        <i class='fas fa-location-arrow mr-1'>
+        </i>
+定位
+    </button>
+    </div>
+<div class='pt-2'>
+        <label class='block text-xs text-gray-400 mb-1'>
+        视角预设
+    </label>
+<select class='w-full bg-gray-700/50 border border-gray-600 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-[#1677ff]'>
+        <option >
+        全局俯瞰
+    </option>
+<option >
+        网箱集群
+    </option>
+<option >
+        管理平台
+    </option>
+<option >
+        传感器阵列
+    </option>
+    </select>
+    </div>
+    </div>
+    </div>
+<!-- 底部信息 -->
+<div class='mt-auto pt-4 border-t border-gray-700/50 text-xs text-gray-400'>
+        <div class='flex items-center justify-between mb-2'>
+        <span >
+        系统版本
+    </span>
+<span >
+        v1.0.0
+    </span>
+    </div>
+<div class='flex items-center justify-between mb-2'>
+        <span >
+        数据更新时间
+    </span>
+<span >
+        1分钟前
+    </span>
+    </div>
+<div class='flex items-center justify-between'>
+        <span >
+        在线设备
+    </span>
+<span class='text-green-400'>
+        128/132
+    </span>
+    </div>
+    </div>
+    </aside>
+<!-- 中央3D场景区域 -->
+<section class='flex-1 relative overflow-hidden'>
+        <div id='ocean-3d-container' class='w-full h-full'>
+        </div>
+<!-- 场景加载指示器 -->
+<div id='loading-indicator' class='absolute inset-0 bg-gray-900/80 flex items-center justify-center z-50'>
+        <div class='text-center'>
+        <div class='w-16 h-16 border-4 border-gray-700 border-t-[#1677ff] rounded-full animate-spin mx-auto mb-4'>
+        </div>
+<p class='text-lg'>
+        加载海洋牧场场景中...
+    </p>
+<p class='text-gray-400 mt-2'>
+        请稍候，这可能需要几秒钟时间
+    </p>
+    </div>
+    </div>
+<!-- 场景操作提示 -->
+<div class='absolute bottom-4 left-4 bg-gray-800/70 backdrop-blur-sm px-3 py-2 rounded-lg text-xs flex items-center space-x-4'>
+        <div class='flex items-center'>
+        <i class='fas fa-mouse-pointer mr-1 text-blue-400'>
+        </i>
+<span >
+        拖动: 旋转视角
+    </span>
+    </div>
+<div class='flex items-center'>
+        <i class='fas fa-arrows-alt mr-1 text-blue-400'>
+        </i>
+<span >
+        Shift+拖动: 平移
+    </span>
+    </div>
+<div class='flex items-center'>
+        <i class='fas fa-scroll mr-1 text-blue-400'>
+        </i>
+<span >
+        滚轮: 缩放
+    </span>
+    </div>
+    </div>
+    </section>
+<!-- 右侧信息面板 -->
+<aside class='w-80 bg-gray-800/70 backdrop-blur-md border-l border-blue-900/30 flex flex-col'>
+        <!-- 核心指标看板 -->
+<div class='p-4 border-b border-gray-700/50'>
+        <h3 class='text-sm uppercase tracking-wider text-gray-400 mb-3 font-semibold'>
+        核心指标看板
+    </h3>
+<div class='grid grid-cols-2 gap-3'>
+        <!-- 环境指标 -->
+<div class='bg-gray-900/50 rounded-xl p-3 border border-gray-700/50'>
+        <div class='flex justify-between items-start mb-2'>
+        <h4 class='text-xs text-gray-400'>
+        平均水温
+    </h4>
+<span class='text-xs bg-blue-900/30 text-blue-400 px-1.5 py-0.5 rounded-full'>
+        实时
+    </span>
+    </div>
+<div class='flex items-end space-x-1'>
+        <span class='text-2xl font-bold'>
+        22.5
+    </span>
+<span class='text-sm text-gray-400 mb-1'>
+        °C
+    </span>
+    </div>
+<div class='mt-2 text-xs flex items-center text-green-400'>
+        <i class='fas fa-arrow-up mr-1'>
+        </i>
+<span >
+        0.3°C 较昨日
+    </span>
+    </div>
+    </div>
+<!-- 溶解氧 -->
+<div class='bg-gray-900/50 rounded-xl p-3 border border-gray-700/50'>
+        <div class='flex justify-between items-start mb-2'>
+        <h4 class='text-xs text-gray-400'>
+        溶解氧
+    </h4>
+<span class='text-xs bg-blue-900/30 text-blue-400 px-1.5 py-0.5 rounded-full'>
+        实时
+    </span>
+    </div>
+<div class='flex items-end space-x-1'>
+        <span class='text-2xl font-bold'>
+        7.8
+    </span>
+<span class='text-sm text-gray-400 mb-1'>
+        mg/L
+    </span>
+    </div>
+<div class='mt-2 text-xs flex items-center text-red-400'>
+        <i class='fas fa-arrow-down mr-1'>
+        </i>
+<span >
+        0.2 mg/L 较昨日
+    </span>
+    </div>
+    </div>
+<!-- pH值 -->
+<div class='bg-gray-900/50 rounded-xl p-3 border border-gray-700/50'>
+        <div class='flex justify-between items-start mb-2'>
+        <h4 class='text-xs text-gray-400'>
+        pH值
+    </h4>
+<span class='text-xs bg-blue-900/30 text-blue-400 px-1.5 py-0.5 rounded-full'>
+        实时
+    </span>
+    </div>
+<div class='flex items-end space-x-1'>
+        <span class='text-2xl font-bold'>
+        8.1
+    </span>
+<span class='text-sm text-gray-400 mb-1'>
+        pH
+    </span>
+    </div>
+<div class='mt-2 text-xs flex items-center text-green-400'>
+        <i class='fas fa-minus mr-1'>
+        </i>
+<span >
+        稳定
+    </span>
+    </div>
+    </div>
+<!-- 盐度 -->
+<div class='bg-gray-900/50 rounded-xl p-3 border border-gray-700/50'>
+        <div class='flex justify-between items-start mb-2'>
+        <h4 class='text-xs text-gray-400'>
+        盐度
+    </h4>
+<span class='text-xs bg-blue-900/30 text-blue-400 px-1.5 py-0.5 rounded-full'>
+        实时
+    </span>
+    </div>
+<div class='flex items-end space-x-1'>
+        <span class='text-2xl font-bold'>
+        32.5
+    </span>
+<span class='text-sm text-gray-400 mb-1'>
+        ‰
+    </span>
+    </div>
+<div class='mt-2 text-xs flex items-center text-green-400'>
+        <i class='fas fa-minus mr-1'>
+        </i>
+<span >
+        稳定
+    </span>
+    </div>
+    </div>
+<!-- 养殖总量 -->
+<div class='bg-gray-900/50 rounded-xl p-3 border border-gray-700/50'>
+        <div class='flex justify-between items-start mb-2'>
+        <h4 class='text-xs text-gray-400'>
+        养殖总量
+    </h4>
+<span class='text-xs bg-green-900/30 text-green-400 px-1.5 py-0.5 rounded-full'>
+        统计
+    </span>
+    </div>
+<div class='flex items-end space-x-1'>
+        <span class='text-2xl font-bold'>
+        125.8
+    </span>
+<span class='text-sm text-gray-400 mb-1'>
+        吨
+    </span>
+    </div>
+<div class='mt-2 text-xs flex items-center text-green-400'>
+        <i class='fas fa-arrow-up mr-1'>
+        </i>
+<span >
+        5.2% 较上月
+    </span>
+    </div>
+    </div>
+<!-- 设备完好率 -->
+<div class='bg-gray-900/50 rounded-xl p-3 border border-gray-700/50'>
+        <div class='flex justify-between items-start mb-2'>
+        <h4 class='text-xs text-gray-400'>
+        设备完好率
+    </h4>
+<span class='text-xs bg-green-900/30 text-green-400 px-1.5 py-0.5 rounded-full'>
+        统计
+    </span>
+    </div>
+<div class='flex items-end space-x-1'>
+        <span class='text-2xl font-bold'>
+        97.0
+    </span>
+<span class='text-sm text-gray-400 mb-1'>
+        %
+    </span>
+    </div>
+<div class='mt-2 text-xs flex items-center text-green-400'>
+        <i class='fas fa-arrow-up mr-1'>
+        </i>
+<span >
+        0.5% 较昨日
+    </span>
+    </div>
+    </div>
+    </div>
+    </div>
+<!-- 告警与事件中心 -->
+<div class='flex-1 overflow-y-auto p-4'>
+        <div class='flex justify-between items-center mb-3'>
+        <h3 class='text-sm uppercase tracking-wider text-gray-400 font-semibold'>
+        告警与事件中心
+    </h3>
+<span class='text-xs bg-red-900/30 text-red-400 px-2 py-0.5 rounded-full flex items-center'>
+        <i class='fas fa-exclamation-circle mr-1'>
+        </i>
+3个告警
+    </span>
+    </div>
+<div class='space-y-3'>
+        <!-- 紧急告警 -->
+<div class='bg-red-900/20 border border-red-900/30 rounded-lg p-3 hover:bg-red-900/30 transition-colors cursor-pointer'>
+        <div class='flex justify-between items-start'>
+        <div class='flex items-center'>
+        <div class='w-2 h-2 rounded-full bg-red-500 animate-pulse mr-2 mt-1.5'>
+        </div>
+<span class='text-xs font-medium'>
+        溶解氧过低告警
+    </span>
+    </div>
+<span class='text-xs text-gray-400'>
+        10:24
+    </span>
+    </div>
+<p class='text-xs text-gray-300 mt-1'>
+        网箱 A3 区域溶解氧浓度 4.2 mg/L，低于阈值 5.0 mg/L
+    </p>
+<div class='flex justify-between items-center mt-2'>
+        <span class='text-xs bg-red-900/40 text-red-300 px-2 py-0.5 rounded-full'>
+        紧急
+    </span>
+<button class='text-xs text-blue-400 hover:text-blue-300'>
+        处理
+    </button>
+    </div>
+    </div>
+<!-- 警告告警 -->
+<div class='bg-yellow-900/20 border border-yellow-900/30 rounded-lg p-3 hover:bg-yellow-900/30 transition-colors cursor-pointer'>
+        <div class='flex justify-between items-start'>
+        <div class='flex items-center'>
+        <div class='w-2 h-2 rounded-full bg-yellow-500 animate-pulse mr-2 mt-1.5'>
+        </div>
+<span class='text-xs font-medium'>
+        水温异常波动
+    </span>
+    </div>
+<span class='text-xs text-gray-400'>
+        09:15
+    </span>
+    </div>
+<p class='text-xs text-gray-300 mt-1'>
+        B区域水温在1小时内上升3.2°C，超出正常波动范围
+    </p>
+<div class='flex justify-between items-center mt-2'>
+        <span class='text-xs bg-yellow-900/40 text-yellow-300 px-2 py-0.5 rounded-full'>
+        警告
+    </span>
+<button class='text-xs text-blue-400 hover:text-blue-300'>
+        处理
+    </button>
+    </div>
+    </div>
+<!-- 一般告警 -->
+<div class='bg-blue-900/20 border border-blue-900/30 rounded-lg p-3 hover:bg-blue-900/30 transition-colors cursor-pointer'>
+        <div class='flex justify-between items-start'>
+        <div class='flex items-center'>
+        <div class='w-2 h-2 rounded-full bg-blue-500 animate-pulse mr-2 mt-1.5'>
+        </div>
+<span class='text-xs font-medium'>
+        设备离线
+    </span>
+    </div>
+<span class='text-xs text-gray-400'>
+        08:47
+    </span>
+    </div>
+<p class='text-xs text-gray-300 mt-1'>
+        气象站 W2 已离线超过 30 分钟，请检查设备状态
+    </p>
+<div class='flex justify-between items-center mt-2'>
+        <span class='text-xs bg-blue-900/40 text-blue-300 px-2 py-0.5 rounded-full'>
+        一般
+    </span>
+<button class='text-xs text-blue-400 hover:text-blue-300'>
+        处理
+    </button>
+    </div>
+    </div>
+<!-- 已处理事件 -->
+<div class='bg-gray-800/50 border border-gray-700/30 rounded-lg p-3 hover:bg-gray-800/70 transition-colors cursor-pointer'>
+        <div class='flex justify-between items-start'>
+        <div class='flex items-center'>
+        <div class='w-2 h-2 rounded-full bg-gray-500 mr-2 mt-1.5'>
+        </div>
+<span class='text-xs font-medium'>
+        投喂完成
+    </span>
+    </div>
+<span class='text-xs text-gray-400'>
+        07:30
+    </span>
+    </div>
+<p class='text-xs text-gray-300 mt-1'>
+        A区域所有网箱投喂完成，投喂量 1250 kg
+    </p>
+<div class='flex justify-between items-center mt-2'>
+        <span class='text-xs bg-gray-700/40 text-gray-300 px-2 py-0.5 rounded-full'>
+        已处理
+    </span>
+<button class='text-xs text-gray-500'>
+        详情
+    </button>
+    </div>
+    </div>
+<!-- 已处理事件 -->
+<div class='bg-gray-800/50 border border-gray-700/30 rounded-lg p-3 hover:bg-gray-800/70 transition-colors cursor-pointer'>
+        <div class='flex justify-between items-start'>
+        <div class='flex items-center'>
+        <div class='w-2 h-2 rounded-full bg-gray-500 mr-2 mt-1.5'>
+        </div>
+<span class='text-xs font-medium'>
+        水质检测完成
+    </span>
+    </div>
+<span class='text-xs text-gray-400'>
+        昨天
+    </span>
+    </div>
+<p class='text-xs text-gray-300 mt-1'>
+        每周例行水质检测完成，各项指标基本正常
+    </p>
+<div class='flex justify-between items-center mt-2'>
+        <span class='text-xs bg-gray-700/40 text-gray-300 px-2 py-0.5 rounded-full'>
+        已处理
+    </span>
+<button class='text-xs text-gray-500'>
+        详情
+    </button>
+    </div>
+    </div>
+    </div>
+<button class='w-full mt-4 py-2 text-xs text-gray-400 hover:text-white transition-colors'>
+        查看所有事件
+<i class='fas fa-chevron-down ml-1'>
+        </i>
+    </button>
+    </div>
+<!-- 底部信息栏 -->
+<div class='h-20 bg-gray-800/80 backdrop-blur-md border-t border-blue-900/30 flex items-center px-6'>
+        <div class='flex-1'>
+        <h3 class='text-sm uppercase tracking-wider text-gray-400 mb-2 font-semibold'>
+        实时环境数据趋势
+    </h3>
+<div class='h-12'>
+        <canvas id='environment-trend-chart'>
+        </canvas>
+    </div>
+    </div>
+<div class='w-px h-10 bg-gray-700/50 mx-6'>
+        </div>
+<div class='flex items-center space-x-6'>
+        <div class='flex items-center'>
+        <div class='w-8 h-8 rounded-full bg-blue-900/30 flex items-center justify-center mr-3'>
+        <i class='fas fa-sensor text-blue-400'>
+        </i>
+    </div>
+<div >
+        <p class='text-xs text-gray-400'>
+        在线传感器
+    </p>
+<p class='text-sm font-medium'>
+        128
+    </p>
+    </div>
+    </div>
+<div class='flex items-center'>
+        <div class='w-8 h-8 rounded-full bg-green-900/30 flex items-center justify-center mr-3'>
+        <i class='fas fa-video text-green-400'>
+        </i>
+    </div>
+<div >
+        <p class='text-xs text-gray-400'>
+        在线摄像头
+    </p>
+<p class='text-sm font-medium'>
+        16
+    </p>
+    </div>
+    </div>
+<div class='flex items-center'>
+        <div class='w-8 h-8 rounded-full bg-purple-900/30 flex items-center justify-center mr-3'>
+        <i class='fas fa-cubes text-purple-400'>
+        </i>
+    </div>
+<div >
+        <p class='text-xs text-gray-400'>
+        网箱数量
+    </p>
+<p class='text-sm font-medium'>
+        32
+    </p>
+    </div>
+    </div>
+<div class='flex items-center'>
+        <div class='w-8 h-8 rounded-full bg-yellow-900/30 flex items-center justify-center mr-3'>
+        <i class='fas fa-ship text-yellow-400'>
+        </i>
+    </div>
+<div >
+        <p class='text-xs text-gray-400'>
+        作业船只
+    </p>
+<p class='text-sm font-medium'>
+        4
+    </p>
+    </div>
+    </div>
+    </div>
+    </div>
+    </aside>
+    </main>
+<script >// 页面加载时初始化渲染
+        document.addEventListener('DOMContentLoaded', () => {
+            // 初始化时间显示
+            initTimeDisplay();
+            
+            // 初始化环境趋势图表
+            initEnvironmentTrendChart();
+            
+            // 初始化3D海洋牧场场景
+            initOceanRanch3DScene();
+            
+            // 模拟数据更新
+            simulateDataUpdates();
+        });
+        
+        // 初始化时间显示
+        function initTimeDisplay() {
+            function updateTime() {
+                const now = new Date();
+                const dateStr = now.toLocaleDateString('zh-CN');
+                const timeStr = now.toLocaleTimeString('zh-CN');
+                document.getElementById('current-time').textContent = `${dateStr} ${timeStr}`;
+            }
+            
+            updateTime();
+            setInterval(updateTime, 1000);
+        }
+        
+        // 初始化环境趋势图表
+        function initEnvironmentTrendChart() {
+            const ctx = document.getElementById('environment-trend-chart');
+            
+            // 使用ECharts创建图表
+            const chart = echarts.init(ctx);
+            
+            // 图表配置
+            const option = {
+                grid: {
+                    left: 0,
+                    right: 0,
+                    top: 0,
+                    bottom: 0
+                },
+                tooltip: {
+                    trigger: 'axis',
+                    axisPointer: {
+                        type: 'line',
+                        lineStyle: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        }
+                    },
+                    backgroundColor: 'rgba(17, 24, 39, 0.8)',
+                    borderColor: 'rgba(37, 99, 235, 0.3)',
+                    borderWidth: 1,
+                    textStyle: {
+                        color: '#e5e7eb',
+                        fontSize: 12
+                    }
+                },
+                xAxis: {
+                    type: 'category',
+                    data: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00'],
+                    axisLine: {
+                        lineStyle: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        }
+                    },
+                    axisLabel: {
+                        color: 'rgba(255, 255, 255, 0.5)',
+                        fontSize: 10
+                    },
+                    axisTick: {
+                        show: false
+                    }
+                },
+                yAxis: {
+                    type: 'value',
+                    splitLine: {
+                        lineStyle: {
+                            color: 'rgba(255, 255, 255, 0.05)'
+                        }
+                    },
+                    axisLine: {
+                        show: false
+                    },
+                    axisLabel: {
+                        color: 'rgba(255, 255, 255, 0.5)',
+                        fontSize: 10
+                    },
+                    axisTick: {
+                        show: false
+                    }
+                },
+                series: [
+                    {
+                        data: [20.5, 19.8, 20.2, 22.1, 22.8, 22.5],
+                        type: 'line',
+                        smooth: true,
+                        showSymbol: false,
+                        lineStyle: {
+                            color: '#1677ff',
+                            width: 2
+                        },
+                        areaStyle: {
+                            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                                { offset: 0, color: 'rgba(22, 119, 255, 0.2)' },
+                                { offset: 1, color: 'rgba(22, 119, 255, 0)' }
+                            ])
+                        }
+                    },
+                    {
+                        data: [6.8, 7.0, 7.2, 6.5, 7.1, 7.8],
+                        type: 'line',
+                        smooth: true,
+                        showSymbol: false,
+                        lineStyle: {
+                            color: '#52c41a',
+                            width: 2
+                        },
+                        areaStyle: {
+                            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                                { offset: 0, color: 'rgba(82, 196, 26, 0.2)' },
+                                { offset: 1, color: 'rgba(82, 196, 26, 0)' }
+                            ])
+                        }
+                    }
+                ],
+                legend: {
+                    show: false
+                }
+            };
+            
+            chart.setOption(option);
+            
+            // 监听窗口大小变化，调整图表大小
+            window.addEventListener('resize', () => {
+                chart.resize();
+            });
+        }
+        
+        // 初始化3D海洋牧场场景
+        function initOceanRanch3DScene() {
+            // 获取容器
+            const container = document.getElementById('ocean-3d-container');
+            
+            // 创建场景
+            const scene = new THREE.Scene();
+            
+            // 设置背景颜色
+            scene.background = new THREE.Color(0x0a192f);
+            
+            // 添加雾化效果
+            scene.fog = new THREE.Fog(0x0a192f, 100, 1000);
+            
+            // 创建相机
+            const camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 2000);
+            camera.position.set(0, 150, 300);
+            
+            // 创建渲染器
+            const renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.shadowMap.enabled = true;
+            container.appendChild(renderer.domElement);
+            
+            // 添加环境光
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.3);
+            scene.add(ambientLight);
+            
+            // 添加方向光
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+            directionalLight.position.set(100, 200, 150);
+            directionalLight.castShadow = true;
+            directionalLight.shadow.mapSize.width = 2048;
+            directionalLight.shadow.mapSize.height = 2048;
+            directionalLight.shadow.camera.near = 0.5;
+            directionalLight.shadow.camera.far = 1000;
+            scene.add(directionalLight);
+            
+            // 添加半球光
+            const hemisphereLight = new THREE.HemisphereLight(0x0077be, 0x003366, 0.5);
+            scene.add(hemisphereLight);
+            
+            // 创建水面
+            createWaterSurface(scene);
+            
+            // 创建海底地形
+            createSeabed(scene);
+            
+            // 创建养殖网箱
+            createFishCages(scene);
+            
+            // 创建海流粒子效果
+            createOceanCurrentEffect(scene);
+            
+            // 添加控制器
+            const controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.05;
+            controls.minDistance = 100;
+            controls.maxDistance = 800;
+            controls.maxPolarAngle = Math.PI / 2;
+            controls.target.set(0, 50, 0);
+            
+            // 加载指示器
+            const loadingIndicator = document.getElementById('loading-indicator');
+            
+            // 渲染循环
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                // 更新控制器
+                controls.update();
+                
+                // 更新粒子系统
+                updateParticleSystems();
+                
+                // 渲染场景
+                renderer.render(scene, camera);
+            }
+            
+            // 开始渲染
+            animate();
+            
+            // 窗口大小调整事件
+            window.addEventListener('resize', () => {
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            });
+            
+            // 模拟加载完成
+            setTimeout(() => {
+                loadingIndicator.classList.add('opacity-0');
+                loadingIndicator.style.transition = 'opacity 0.5s ease-out';
+                
+                setTimeout(() => {
+                    loadingIndicator.style.display = 'none';
+                }, 500);
+            }, 2000);
+            
+            // 存储全局变量以便后续操作
+            window.oceanRanchScene = {
+                scene,
+                camera,
+                renderer,
+                controls,
+                particleSystems: []
+            };
+        }
+        
+        // 创建水面
+        function createWaterSurface(scene) {
+            const geometry = new THREE.PlaneGeometry(1000, 1000, 50, 50);
+            geometry.rotateX(-Math.PI / 2);
+            
+            // 创建波浪动画的顶点位移
+            for (let i = 0; i < geometry.vertices.length; i++) {
+                const vertex = geometry.vertices[i];
+                vertex.z = Math.sin(vertex.x * 0.05) * 2 + Math.cos(vertex.y * 0.05) * 2;
+            }
+            
+            const material = new THREE.MeshStandardMaterial({
+                color: 0x0077be,
+                transparent: true,
+                opacity: 0.6,
+                roughness: 0.8,
+                metalness: 0.2,
+                side: THREE.DoubleSide
+            });
+            
+            const waterSurface = new THREE.Mesh(geometry, material);
+            waterSurface.position.y = 0;
+            waterSurface.receiveShadow = true;
+            scene.add(waterSurface);
+            
+            // 存储水面以便动画更新
+            waterSurface.userData.isWater = true;
+            scene.userData.waterSurface = waterSurface;
+        }
+        
+        // 创建海底地形
+        function createSeabed(scene) {
+            const geometry = new THREE.PlaneGeometry(1000, 1000, 100, 100);
+            geometry.rotateX(Math.PI / 2);
+            
+            // 创建随机海底地形
+            for (let i = 0; i < geometry.vertices.length; i++) {
+                const vertex = geometry.vertices[i];
+                vertex.z = -50 - Math.random() * 30; // 海底深度在-50到-80之间
+            }
+            
+            const textureLoader = new THREE.TextureLoader();
+            const seabedTexture = textureLoader.load('https://design.gemcoder.com/staticResource/echoAiSystemImages/51bb113bf85c077119ba09f196a20604.png');
+            seabedTexture.wrapS = THREE.RepeatWrapping;
+            seabedTexture.wrapT = THREE.RepeatWrapping;
+            seabedTexture.repeat.set(10, 10);
+            
+            const material = new THREE.MeshStandardMaterial({
+                map: seabedTexture,
+                color: 0x003366,
+                roughness: 1,
+                metalness: 0
+            });
+            
+            const seabed = new THREE.Mesh(geometry, material);
+            seabed.position.y = -50;
+            seabed.receiveShadow = true;
+            scene.add(seabed);
+        }
+        
+        // 创建养殖网箱
+        function createFishCages(scene) {
+            const cagePositions = [
+                [-200, 0, -150], [0, 0, -150], [200, 0, -150],
+                [-200, 0, 0], [0, 0, 0], [200, 0, 0],
+                [-200, 0, 150], [0, 0, 150], [200, 0, 150]
+            ];
+            
+            const cageColors = [0x1677ff, 0x52c41a, 0xfaad14];
+            
+            cagePositions.forEach((pos, index) => {
+                const cageGroup = new THREE.Group();
+                cageGroup.position.set(pos[0], pos[1], pos[2]);
+                cageGroup.userData.isCage = true;
+                cageGroup.userData.cageId = `cage-${index + 1}`;
+                
+                // 网箱框架
+                const frameMaterial = new THREE.MeshStandardMaterial({
+                    color: cageColors[index % 3],
+                    transparent: true,
+                    opacity: 0.8,
+                    wireframe: true
+                });
+                
+                // 底部框架
+                const baseGeometry = new THREE.BoxGeometry(40, 1, 40);
+                const base = new THREE.Mesh(baseGeometry, frameMaterial);
+                base.position.y = -10;
+                cageGroup.add(base);
+                
+                // 顶部框架
+                const topGeometry = new THREE.BoxGeometry(40, 1, 40);
+                const top = new THREE.Mesh(topGeometry, frameMaterial);
+                top.position.y = 10;
+                cageGroup.add(top);
+                
+                // 支柱
+                const pillarGeometry = new THREE.CylinderGeometry(0.5, 0.5, 20, 16);
+                
+                // 四个角的支柱
+                const positions = [[19, 0, 19], [19, 0, -19], [-19, 0, 19], [-19, 0, -19]];
+                positions.forEach(p => {
+                    const pillar = new THREE.Mesh(pillarGeometry, frameMaterial);
+                    pillar.position.set(p[0], 0, p[2]);
+                    cageGroup.add(pillar);
+                });
+                
+                // 水面标记
+                const markerGeometry = new THREE.CircleGeometry(5, 16);
+                const markerMaterial = new THREE.MeshStandardMaterial({
+                    color: cageColors[index % 3],
+                    transparent: true,
+                    opacity: 0.8
+                });
+                const marker = new THREE.Mesh(markerGeometry, markerMaterial);
+                marker.position.y = 0.1;
+                marker.rotateX(-Math.PI / 2);
+                cageGroup.add(marker);
+                
+                // 添加标签
+                createCageLabel(cageGroup, `网箱 ${String.fromCharCode(65 + (index % 3))}${Math.floor(index / 3) + 1}`);
+                
+                scene.add(cageGroup);
+                
+                // 添加交互事件
+                cageGroup.userData.clickable = true;
+                cageGroup.userData.onClick = () => showCageInfo(cageGroup.userData.cageId);
+            });
+        }
+        
+        // 创建网箱标签
+        function createCageLabel(parent, text) {
+            // 创建Canvas纹理
+            const canvas = document.createElement('canvas');
+            const context = canvas.getContext('2d');
+            canvas.width = 128;
+            canvas.height = 32;
+            
+            // 绘制背景
+            context.fillStyle = '#0a192f';
+            context.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // 绘制边框
+            context.strokeStyle = '#1677ff';
+            context.lineWidth = 2;
+            context.strokeRect(1, 1, canvas.width - 2, canvas.height - 2);
+            
+            // 绘制文本
+            context.fillStyle = '#ffffff';
+            context.font = 'bold 16px Arial';
+            context.textAlign = 'center';
+            context.textBaseline = 'middle';
+            context.fillText(text, canvas.width / 2, canvas.height / 2);
+            
+            // 创建纹理和精灵
+            const texture = new THREE.CanvasTexture(canvas);
+            const material = new THREE.SpriteMaterial({ map: texture });
+            const sprite = new THREE.Sprite(material);
+            
+            // 设置精灵大小和位置
+            sprite.position.y = 20;
+            sprite.scale.set(30, 10, 1);
+            
+            parent.add(sprite);
+        }
+        
+        // 创建海流粒子效果
+        function createOceanCurrentEffect(scene) {
+            // 创建粒子系统数组
+            window.oceanRanchScene.particleSystems = [];
+            
+            // 创建几个不同方向的海流
+            const currentDirections = [
+                { position: [-300, -5, -300], direction: [0.03, 0, 0.02] },
+                { position: [300, -5, -300], direction: [-0.02, 0, 0.03] },
+                { position: [-300, -5, 300], direction: [0.02, 0, -0.03] },
+                { position: [300, -5, 300], direction: [-0.03, 0, -0.02] }
+            ];
+            
+            currentDirections.forEach(current => {
+                createParticleSystem(scene, current.position, current.direction);
+            });
+        }
+        
+        // 创建粒子系统
+        function createParticleSystem(scene, position, direction) {
+            // 创建粒子几何体
+            const particleCount = 1000;
+            const geometry = new THREE.BufferGeometry();
+            
+            const positions = new Float32Array(particleCount * 3);
+            const colors = new Float32Array(particleCount * 3);
+            const sizes = new Float32Array(particleCount);
+            
+            const color = new THREE.Color();
+            
+            for (let i = 0; i < particleCount; i++) {
+                const i3 = i * 3;
+                
+                // 随机位置，围绕中心点
+                positions[i3] = position[0] + (Math.random() - 0.5) * 400;
+                positions[i3 + 1] = position[1] + (Math.random() - 0.5) * 10;
+                positions[i3 + 2] = position[2] + (Math.random() - 0.5) * 400;
+                
+                // 颜色
+                color.setHSL(0.55, 0.8, 0.5 + Math.random() * 0.5);
+                colors[i3] = color.r;
+                colors[i3 + 1] = color.g;
+                colors[i3 + 2] = color.b;
+                
+                // 大小
+                sizes[i] = 1 + Math.random() * 3;
+            }
+            
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+            geometry.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
+            
+            // 创建材质
+            const material = new THREE.ShaderMaterial({
+                uniforms: {
+                    color: { value: new THREE.Color(0x1677ff) },
+                    pointTexture: { value: new THREE.TextureLoader().load('https://design.gemcoder.com/staticResource/echoAiSystemImages/107e2fb08d67f6821b64f8e4e532be01.png') }
+                },
+                vertexShader: `
+                    attribute float size;
+                    attribute vec3 color;
+                    varying vec3 vColor;
+                    void main() {
+                        vColor = color;
+                        vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+                        gl_PointSize = size * (300.0 / -mvPosition.z);
+                        gl_Position = projectionMatrix * mvPosition;
+                    }
+                `,
+                fragmentShader: `
+                    uniform vec3 color;
+                    uniform sampler2D pointTexture;
+                    varying vec3 vColor;
+                    void main() {
+                        gl_FragColor = vec4(color * vColor, 0.5);
+                        gl_FragColor = gl_FragColor * texture2D(pointTexture, gl_PointCoord);
+                    }
+                `,
+                transparent: true,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+            
+            // 创建粒子系统
+            const particleSystem = new THREE.Points(geometry, material);
+            particleSystem.userData.direction = direction;
+            particleSystem.userData.speed = 1;
+            
+            scene.add(particleSystem);
+            
+            // 添加到全局数组
+            window.oceanRanchScene.particleSystems.push(particleSystem);
+        }
+        
+        // 更新粒子系统
+        function updateParticleSystems() {
+            if (!window.oceanRanchScene || !window.oceanRanchScene.particleSystems) return;
+            
+            window.oceanRanchScene.particleSystems.forEach(particleSystem => {
+                const geometry = particleSystem.geometry;
+                const positions = geometry.attributes.position.array;
+                const direction = particleSystem.userData.direction;
+                const speed = particleSystem.userData.speed;
+                
+                // 更新粒子位置
+                for (let i = 0; i < positions.length; i += 3) {
+                    positions[i] += direction[0] * speed;
+                    positions[i + 1] += direction[1] * speed;
+                    positions[i + 2] += direction[2] * speed;
+                    
+                    // 边界检查，如果粒子超出范围，重置到另一边
+                    if (positions[i] > 500) positions[i] = -500;
+                    if (positions[i] < -500) positions[i] = 500;
+                    if (positions[i + 2] > 500) positions[i + 2] = -500;
+                    if (positions[i + 2] < -500) positions[i + 2] = 500;
+                }
+                
+                geometry.attributes.position.needsUpdate = true;
+            });
+        }
+        
+        // 显示网箱信息
+        function showCageInfo(cageId) {
+            console.log(`显示网箱 ${cageId} 的详细信息`);
+            // 这里可以实现点击网箱后显示详细信息的逻辑
+        }
+        
+        // 模拟数据更新
+        function simulateDataUpdates() {
+            // 模拟环境数据更新
+            setInterval(() => {
+                // 随机更新温度值
+                const tempElement = document.querySelector('.grid.grid-cols-2 .text-2xl.font-bold').textContent;
+                const currentTemp = parseFloat(tempElement);
+                const newTemp = (currentTemp + (Math.random() - 0.5) * 0.2).toFixed(1);
+                document.querySelector('.grid.grid-cols-2 .text-2xl.font-bold').textContent = newTemp;
+                
+                // 随机更新溶解氧值
+                const doElements = document.querySelectorAll('.grid.grid-cols-2 .text-2xl.font-bold');
+                const currentDO = parseFloat(doElements[1].textContent);
+                const newDO = (currentDO + (Math.random() - 0.5) * 0.1).toFixed(1);
+                doElements[1].textContent = newDO;
+                
+            }, 5000);
+            
+            // 模拟波浪动画
+            setInterval(() => {
+                if (window.oceanRanchScene && window.oceanRanchScene.scene.userData.waterSurface) {
+                    const waterSurface = window.oceanRanchScene.scene.userData.waterSurface;
+                    const time = Date.now() * 0.001;
+                    
+                    for (let i = 0; i < waterSurface.geometry.vertices.length; i++) {
+                        const vertex = waterSurface.geometry.vertices[i];
+                        vertex.z = Math.sin(vertex.x * 0.05 + time) * 1.5 + Math.cos(vertex.y * 0.05 + time) * 1.5;
+                    }
+                    
+                    waterSurface.geometry.verticesNeedUpdate = true;
+                }
+            }, 100);
+        }</script>
+    </body>
+    </html>
